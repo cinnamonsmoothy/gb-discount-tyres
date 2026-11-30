@@ -5,13 +5,21 @@ const plateInput = document.querySelector('#plate-number');
 const lookupError = document.querySelector('#lookup-error');
 const results = document.querySelector('#tyre-results');
 const quoteForm = document.querySelector('#quote-form');
-const quoteDetails = document.querySelector('#quote-details');
+const registrationPanel = document.querySelector('.reg-panel');
 const sizeSelect = document.querySelector('#tyre-size');
-const suggestedSize = document.querySelector('#suggested-size-choice');
+const sizeEditor = document.querySelector('#size-editor');
+const changeSizeButton = document.querySelector('#change-size');
 const manualSize = document.querySelector('#manual-size');
 const manualInputs = [...manualSize.querySelectorAll('select')];
 let currentVehicle = null;
 let lookupController = null;
+let suggestedFitment = '';
+
+// Leave the main quote button as the sole WhatsApp action while the mobile
+// finder is in view, so the floating shortcut cannot cover form controls.
+new IntersectionObserver(([entry]) => {
+  document.documentElement.classList.toggle('finder-in-view', entry.isIntersecting);
+}).observe(document.querySelector('#tyre-finder'));
 
 // Use dropdowns for the three dimensions printed on the tyre sidewall.
 [[125, 445, 10], [20, 100, 5], [10, 30, .5]].forEach(([min, max, step], index) => {
@@ -21,7 +29,7 @@ let lookupController = null;
 });
 
 function selected(name) {
-  if (name === 'size' && suggestedSize.checked) return suggestedSize.value;
+  if (name === 'size') return sizeSelect.value || suggestedFitment;
   return quoteForm.elements.namedItem(name)?.value || '';
 }
 
@@ -39,32 +47,53 @@ function selectedSize() {
 }
 
 function updateQuote() {
-  const hasBrand = Boolean(selected('brand'));
-  quoteDetails.hidden = !hasBrand;
-  quoteDetails.querySelectorAll('[name="size"], [name="suggested"], [name="quantity"]').forEach(input => {
-    input.disabled = !hasBrand;
-  });
-  sizeSelect.required = !suggestedSize.checked;
-  const isManual = hasBrand && selected('size') === 'manual';
+  sizeSelect.required = !suggestedFitment;
+  const isManual = selected('size') === 'manual';
   manualSize.hidden = !isManual;
   manualInputs.forEach(input => {
     input.disabled = !isManual;
     input.required = isManual;
   });
-  const brand = selected('brand');
-  const quantity = selected('quantity');
-  document.querySelector('#quote-brand').textContent = brand === 'Budget' ? 'Budget tyres (no specific brand)' : brand || 'Choose your tyres';
-  document.querySelector('#quote-size').textContent = selectedSize() || (isManual ? 'Complete your size above' : 'Choose a size above');
-  document.querySelector('#quote-quantity').textContent = quantity ? `${quantity} ${quantity === '1' ? 'tyre' : 'tyres'}` : 'Choose how many';
+  const size = selectedSize();
+  const isSuggested = Boolean(suggestedFitment) && !sizeSelect.value;
+  const needsHelp = selected('size') === 'unsure';
+  const heading = document.querySelector('#selected-size-value');
+  heading.textContent = needsHelp ? 'Help me choose' : size || 'Choose your size';
+  heading.classList.toggle('size-unconfirmed', needsHelp || !size);
+  document.querySelector('#size-selection-note').textContent = isSuggested
+    ? 'Suggested for your model. Check your tyre sidewall.'
+    : needsHelp
+      ? "We'll help you confirm the right size on WhatsApp."
+      : size
+        ? 'Your chosen size. Check it matches your tyre sidewall.'
+        : isManual
+          ? 'Choose the three measurements printed on your tyre.'
+          : 'Choose the size on your tyres, or ask us for help.';
+  changeSizeButton.hidden = !size && !sizeEditor.hidden;
 }
+
+function setSizeEditor(open) {
+  sizeEditor.hidden = !open;
+  changeSizeButton.setAttribute('aria-expanded', String(open));
+  changeSizeButton.textContent = open ? 'Done' : 'Change size';
+}
+
+changeSizeButton.addEventListener('click', () => {
+  if (!sizeEditor.hidden) {
+    const controls = [sizeSelect, ...manualInputs];
+    if (controls.some(control => !control.disabled && !control.reportValidity())) return;
+  }
+  setSizeEditor(sizeEditor.hidden);
+  if (!sizeEditor.hidden) sizeSelect.focus();
+});
 
 function resetQuote() {
   currentVehicle = null;
   quoteForm.reset();
-  suggestedSize.checked = false;
-  suggestedSize.defaultChecked = false;
-  suggestedSize.value = '';
+  suggestedFitment = '';
+  setSizeEditor(false);
   results.hidden = true;
+  registrationPanel.hidden = false;
   updateQuote();
 }
 
@@ -72,10 +101,8 @@ function showVehicle(vehicle) {
   currentVehicle = vehicle;
   document.querySelector('#result-vehicle').textContent = vehicle.registration;
   document.querySelector('#vehicle-name').textContent = vehicleName(vehicle);
-  document.querySelector('#vehicle-year').textContent = vehicle.year || 'Not available';
-  document.querySelector('#vehicle-make').textContent = vehicle.make || 'Not available';
-  document.querySelector('#vehicle-trim').textContent = vehicle.version || vehicle.selectedTrim || 'Not available';
-  document.querySelector('#quote-car').textContent = `${vehicle.registration} / ${vehicleName(vehicle)}${vehicle.year ? ` (${vehicle.year})` : ''}`;
+  document.querySelector('#vehicle-year').textContent = vehicle.year || '';
+  document.querySelector('#vehicle-year').hidden = !vehicle.year;
 
   // The API does not rank its model-year possibilities. Show the first as
   // a suggestion, with other sizes available without claiming an exact fit.
@@ -84,22 +111,18 @@ function showVehicle(vehicle) {
     .map(size => size.trim())
     .filter(size => /^\d{3}\s*\/\s*\d{2,3}\s*(?:ZR|R)\s*\d{2}(?:\.\d)?$/i.test(size)))];
   const firstSize = sizes[0] || '';
-  suggestedSize.value = firstSize;
-  suggestedSize.checked = Boolean(firstSize);
-  suggestedSize.defaultChecked = Boolean(firstSize);
-  document.querySelector('#suggested-size-value').textContent = firstSize;
+  suggestedFitment = firstSize;
   sizeSelect.replaceChildren(
     new Option(firstSize ? 'Use suggested size above' : 'Choose a size', ''),
     ...sizes.slice(1).map(size => new Option(size, size)),
     new Option('Choose the size on my tyres', 'manual'),
     new Option("I'm not sure, help me choose", 'unsure'),
   );
-  document.querySelector('#size-select-label').textContent = firstSize ? 'Or choose another size' : 'Tyre size';
-  document.querySelector('#suggested-sizes').hidden = !sizes.length;
-  document.querySelector('#no-sizes').hidden = Boolean(sizes.length);
+  setSizeEditor(!firstSize);
   updateQuote();
+  registrationPanel.hidden = true;
   results.hidden = false;
-  document.querySelector('#results-title').focus({ preventScroll: true });
+  document.querySelector('#vehicle-name').focus({ preventScroll: true });
   results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -175,13 +198,8 @@ plateForm.addEventListener('submit', async event => {
   }
 });
 
-function handleQuoteChange(event) {
-  if (event.target === sizeSelect) suggestedSize.checked = !sizeSelect.value && Boolean(suggestedSize.value);
-  if (event.target === suggestedSize && suggestedSize.checked) sizeSelect.value = '';
-  updateQuote();
-}
-quoteForm.addEventListener('change', handleQuoteChange);
-quoteForm.addEventListener('input', handleQuoteChange);
+quoteForm.addEventListener('change', updateQuote);
+quoteForm.addEventListener('input', updateQuote);
 quoteForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!currentVehicle || !quoteForm.reportValidity()) return;
@@ -206,9 +224,7 @@ quoteForm.addEventListener('submit', event => {
     '',
     'Could you confirm availability and the total price including fitting?',
     '',
-    selected('size') === 'unsure'
-      ? 'Please help me confirm the right tyre size for my car. Thank you!'
-      : 'Please also confirm this size is suitable for my car. Thank you!',
+    'Thank you!',
   ].join('\n');
   const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank', 'noopener,noreferrer');

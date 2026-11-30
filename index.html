@@ -106,96 +106,77 @@
                 </form>
                 <p class="plate-error" id="lookup-error" role="alert" hidden></p>
               </div>
-            </div>
 
-            <div class="finder-results" id="tyre-results" hidden>
-              <div class="results-head">
-                <div><p class="results-kicker">LOOKUP FOR <span id="result-vehicle"></span></p><h3 id="results-title" tabindex="-1">WE FOUND YOUR CAR</h3></div>
-                <button class="finder-change" id="change-registration" type="button">Change registration</button>
-              </div>
-              <div class="vehicle-summary">
-                <div class="vehicle-main">
-                  <span class="vehicle-label">SELECTED VEHICLE</span>
-                  <strong id="vehicle-name"></strong>
-                  <span class="vehicle-caveat">Check these details, then choose the tyres you would like a quote for.</span>
+              <div class="finder-results" id="tyre-results" hidden>
+                <div class="finder-car">
+                  <div class="finder-car-details">
+                    <h3 id="vehicle-name" tabindex="-1"></h3>
+                    <p class="finder-car-meta"><span id="vehicle-year"></span><span class="finder-plate" id="result-vehicle"></span></p>
+                  </div>
+                  <button class="finder-change" id="change-registration" type="button">Change car</button>
                 </div>
-                <dl class="vehicle-specs">
-                  <div><dt>YEAR</dt><dd id="vehicle-year"></dd></div>
-                  <div><dt>MAKE</dt><dd id="vehicle-make"></dd></div>
-                  <div><dt>VERSION</dt><dd id="vehicle-trim"></dd></div>
-                </dl>
-              </div>
-              <form id="quote-form">
-                <fieldset class="quote-step" aria-describedby="brand-help">
-                  <legend><span class="quote-step-number">1</span> CHOOSE YOUR TYRES</legend>
-                  <p class="quote-help" id="brand-help">Choose budget tyres or a brand you prefer.</p>
-                  <label class="quote-field-label" for="tyre-brand">Tyre preference</label>
-                  <select class="quote-select" id="tyre-brand" name="brand" required>
-                    <option value="">Choose budget tyres or a brand</option>
-                    <option value="Budget">Budget tyres (no specific brand)</option>
-                    <option>Bridgestone</option>
-                    <option>Continental</option>
-                    <option>Michelin</option>
-                    <option>Pirelli</option>
-                    <option>Dunlop</option>
-                    <option>Goodyear</option>
-                    <option>Kumho</option>
-                  </select>
-                </fieldset>
-                <div id="quote-details" hidden>
-                  <fieldset class="quote-step" aria-describedby="size-help">
-                    <legend><span class="quote-step-number">2</span> CHOOSE YOUR SIZE</legend>
-                    <p class="quote-help" id="size-help">Sizes can vary. Check the size printed on your current tyres, or ask us to help confirm.</p>
-                    <div class="suggested-sizes" id="suggested-sizes" hidden>
-                      <p class="size-suggestions-title">SUGGESTED SIZE FOR YOUR MODEL</p>
-                      <label class="quote-option suggested-option">
-                        <input id="suggested-size-choice" type="radio" name="suggested" disabled />
-                        <span><strong id="suggested-size-value"></strong><small>Check this matches your tyre sidewall</small></span>
-                      </label>
+                <form id="quote-form">
+                  <div class="quote-fields">
+                    <div class="quote-field">
+                      <label class="quote-field-label" for="tyre-brand">Tyre preference</label>
+                      <select class="quote-select" id="tyre-brand" name="brand" required>
+                        <option value="">Choose tyres</option>
+                        <option value="Budget">Budget tyres</option>
+                        <option>Bridgestone</option>
+                        <option>Continental</option>
+                        <option>Michelin</option>
+                        <option>Pirelli</option>
+                        <option>Dunlop</option>
+                        <option>Goodyear</option>
+                        <option>Kumho</option>
+                      </select>
                     </div>
-                    <p class="quote-help" id="no-sizes" hidden>We found your car but could not check suggested sizes. Choose the size on your tyres or ask us for help below.</p>
-                    <label class="quote-field-label" id="size-select-label" for="tyre-size">Or choose another size</label>
-                    <select class="quote-select" id="tyre-size" name="size" required disabled>
-                      <option value="">Choose a size</option>
-                      <option value="manual">Choose the size on my tyres</option>
-                      <option value="unsure">I'm not sure, help me choose</option>
-                    </select>
-                    <div class="manual-size" id="manual-size" hidden>
-                      <p class="quote-help" id="manual-size-help">For a tyre marked 205/55 R16, choose 205, 55 and 16.</p>
-                      <div class="manual-size-fields">
-                        <label for="tyre-width">Width<select id="tyre-width" name="width" aria-describedby="manual-size-help" disabled><option value="">Width</option></select></label>
-                        <span aria-hidden="true">/</span>
-                        <label for="tyre-profile">Profile<select id="tyre-profile" name="profile" disabled><option value="">Profile</option></select></label>
-                        <span aria-hidden="true">R</span>
-                        <label for="tyre-rim">Wheel size<select id="tyre-rim" name="rim" disabled><option value="">Size</option></select></label>
+                    <div class="quote-field">
+                      <label class="quote-field-label" for="tyre-quantity">Number of tyres</label>
+                      <select class="quote-select" id="tyre-quantity" name="quantity" required>
+                        <option value="">Select</option>
+                        <option value="1">1 tyre</option>
+                        <option value="2">2 tyres</option>
+                        <option value="3">3 tyres</option>
+                        <option value="4">4 tyres</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="size-section">
+                    <div class="size-selection">
+                      <div class="size-selection-details">
+                        <span class="quote-field-label">Tyre size</span>
+                        <strong id="selected-size-value"></strong>
+                      </div>
+                      <button class="finder-change" id="change-size" type="button" aria-expanded="false" aria-controls="size-editor">Change size</button>
+                      <p class="quote-help" id="size-selection-note"></p>
+                    </div>
+                    <div class="size-editor" id="size-editor" hidden>
+                      <label class="quote-field-label" for="tyre-size">Choose a size</label>
+                      <select class="quote-select" id="tyre-size" name="size" aria-describedby="size-selection-note" required>
+                        <option value="">Choose a size</option>
+                        <option value="manual">Choose the size on my tyres</option>
+                        <option value="unsure">I'm not sure, help me choose</option>
+                      </select>
+                      <div class="manual-size" id="manual-size" hidden>
+                        <p class="quote-help" id="manual-size-help">For 205/55 R16, choose 205, 55 and 16.</p>
+                        <div class="manual-size-fields">
+                          <label for="tyre-width">Width<select id="tyre-width" name="width" aria-describedby="manual-size-help" disabled><option value="">Width</option></select></label>
+                          <span aria-hidden="true">/</span>
+                          <label for="tyre-profile">Profile<select id="tyre-profile" name="profile" disabled><option value="">Profile</option></select></label>
+                          <span aria-hidden="true">R</span>
+                          <label for="tyre-rim">Wheel size<select id="tyre-rim" name="rim" disabled><option value="">Size</option></select></label>
+                        </div>
                       </div>
                     </div>
-                  </fieldset>
-                  <fieldset class="quote-step">
-                    <legend><span class="quote-step-number">3</span> HOW MANY TYRES?</legend>
-                    <label class="quote-field-label" for="tyre-quantity">Number of tyres</label>
-                    <select class="quote-select" id="tyre-quantity" name="quantity" required disabled>
-                      <option value="">Choose how many tyres</option>
-                      <option value="1">1 tyre</option>
-                      <option value="2">2 tyres</option>
-                      <option value="3">3 tyres</option>
-                      <option value="4">4 tyres</option>
-                    </select>
-                  </fieldset>
-                  <div class="quote-review">
-                    <h4>YOUR QUOTE REQUEST</h4>
-                    <dl class="quote-summary">
-                      <div><dt>Car</dt><dd id="quote-car"></dd></div>
-                      <div><dt>Tyres</dt><dd id="quote-brand">Choose your tyres</dd></div>
-                      <div><dt>Size</dt><dd id="quote-size">Choose a size above</dd></div>
-                      <div><dt>Quantity</dt><dd id="quote-quantity">Choose how many</dd></div>
-                    </dl>
+                  </div>
+                  <div class="quote-actions">
                     <button class="button button-primary quote-submit" type="submit" aria-describedby="quote-submit-help">FIND PRICES</button>
-                    <p class="quote-help" id="quote-submit-help">Request prices and availability on WhatsApp. Review the message and tap send.</p>
+                    <p class="quote-help" id="quote-submit-help">Review your message before sending.</p>
                     <a class="finder-call" href="tel:02088442156">Prefer to call? 020 8844 2156</a>
                   </div>
-                </div>
-              </form>
+                </form>
+              </div>
             </div>
           </div>
         </section>
