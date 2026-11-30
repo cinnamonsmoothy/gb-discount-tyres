@@ -185,38 +185,66 @@ h1 { letter-spacing: -.055em; line-height: .82; width: 100%; }
 #plate-form .reg-submit { margin-top: 0; }
 .number-plate:focus-within { outline: 0.1875rem solid var(--brand-red); outline-offset: 0.25rem; }
 #plate-number:focus-visible { outline: none; }
-.plate-help, .results-note { color: #777a7d; font-size: 0.75rem; line-height: 1.55; }
 .plate-error { color: var(--brand-red); font-size: 0.75rem; font-weight: 700; margin: 0.75rem 0 0; }
 .reg-submit { border: 0; cursor: pointer; margin-top: 1.5625rem; width: 100%; }
-.finder-results { border-top: 1px solid #d4d1ca; margin-top: clamp(4.375rem, 8vw, 7.5rem); padding-top: 2.375rem; }
+.finder-results { border-top: 1px solid #d4d1ca; margin-top: clamp(4.375rem, 8vw, 7.5rem); padding-top: 2.375rem; scroll-margin-top: 7rem; }
 .results-head { align-items: end; display: flex; gap: 1.25rem; justify-content: space-between; }
 .results-kicker { margin-bottom: 0.75rem; }
 .results-head h3 { font: 800 clamp(2.625rem, 5vw, 4.5rem)/.9 "Barlow Condensed", Impact, sans-serif; letter-spacing: -.015em; margin: 0; }
-.results-demo { border: 1px solid var(--brand-red); color: var(--brand-red); font-size: 0.625rem; font-weight: 800; letter-spacing: .13em; padding: 0.5625rem 0.6875rem; white-space: nowrap; }
+.finder-change { background: transparent; border: 0; border-bottom: 1px solid var(--brand-red); color: #303235; cursor: pointer; flex-shrink: 0; font: 700 max(12px, .875rem) "DM Sans", Arial, sans-serif; padding: .625rem 0; }
+.finder-change:focus-visible { outline: 2px solid var(--brand-red); outline-offset: .25rem; }
 .vehicle-summary { align-items: end; background: #1d1e20; color: #fff; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); margin-top: 2.125rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
 .vehicle-main { display: flex; flex-direction: column; min-width: 0; }
 .vehicle-label { color: var(--brand-red); font-size: 0.625rem; font-weight: 800; letter-spacing: .18em; }
-.vehicle-main strong { font: 800 clamp(2.5rem, 4vw, 3.875rem)/.9 "Barlow Condensed", Impact, sans-serif; margin-top: 1rem; text-transform: uppercase; }
+.vehicle-main strong { font: 800 clamp(2.5rem, 4vw, 3.875rem)/.9 "Barlow Condensed", Impact, sans-serif; margin-top: 1rem; overflow-wrap: anywhere; text-transform: uppercase; }
 .vehicle-caveat { color: #aeb0b2; font-size: 0.6875rem; line-height: 1.5; margin-top: 1rem; }
 .vehicle-specs { display: grid; gap: 1.125rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
 .vehicle-specs div { border-left: 1px solid #4a4c4f; padding-left: 1.25rem; }
 .vehicle-specs dt { color: #aeb0b2; font-size: 0.625rem; font-weight: 800; letter-spacing: .14em; }
-.vehicle-specs dd { font-size: clamp(0.8125rem, 1.25vw, 1.0625rem); font-weight: 700; margin: 0.625rem 0 0; }
-.results-note { margin: 1.375rem 0 0; }
-.fitment-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); margin-top: 1.75rem; }
-.fitment-card { background: #fff; border: 1px solid #dedbd6; padding: 1.5rem; }
-.fitment-card h4 { color: #202124; font: 800 1.5625rem/.95 "Barlow Condensed", Impact, sans-serif; margin: 0 0 1.25rem; text-transform: uppercase; }
-.fitment-row { align-items: baseline; border-top: 1px solid #ece9e4; display: flex; flex-wrap: wrap; gap: 0.5rem 0.875rem; padding: 0.875rem 0; }
-.fitment-row > span { color: var(--brand-red); font-size: 0.625rem; font-weight: 800; letter-spacing: .14em; width: 2.875rem; }
-.fitment-row strong { color: #171819; font: 800 1.875rem/.9 "Barlow Condensed", Impact, sans-serif; }
-.fitment-row small { color: #66696b; font-size: 0.6875rem; font-weight: 700; }
-.fitment-label { color: var(--brand-red); font-size: 0.625rem; font-weight: 800; letter-spacing: .14em; }
-.fitment-card h4 { margin: 0.75rem 0 0; }
-.trim-choice { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-top: 1.5rem; }
-.trim-choice[hidden] { display: none; }
-.trim-choice label { width: 100%; font-size: 0.6875rem; font-weight: 800; letter-spacing: .12em; }
-.trim-choice select { min-width: min(100%, 18.75rem); min-height: 3.25rem; padding: 0 0.875rem; border: 1px solid #aaa; background: #fff; font: inherit; }
-.results-call { margin-top: 1.5rem; }
+.vehicle-specs dd { font-size: clamp(0.8125rem, 1.25vw, 1.0625rem); font-weight: 700; margin: 0.625rem 0 0; overflow-wrap: anywhere; }
+.quote-step { border: 0; border-top: 1px solid #dedbd6; margin: 2.5rem 0 0; min-width: 0; padding: 1.5rem 0 0; }
+.quote-step legend { align-items: center; display: flex; float: left; font: 800 clamp(1.5rem, 2.5vw, 2.25rem)/1.2 "Barlow Condensed", Impact, sans-serif; gap: .75rem; margin: 0 0 1rem; padding: 0; width: 100%; }
+.quote-step legend + * { clear: both; }
+.quote-step-number { align-items: center; background: var(--brand-red); border-radius: 50%; color: #fff; display: inline-flex; flex: 0 0 2rem; font: 700 1rem "DM Sans", Arial, sans-serif; height: 2rem; justify-content: center; }
+.quote-help { color: #575a5d; font-size: max(12px, .9375rem); line-height: 1.65; margin: 0 0 1.25rem; }
+.quote-field-label { color: #333538; display: block; font-size: max(13px, .875rem); font-weight: 700; margin-bottom: .625rem; }
+.quote-select { background: #fff; border: 1px solid #aaa7a1; border-radius: 0; color: #202124; cursor: pointer; display: block; font: 500 max(16px, 1.125rem) "DM Sans", Arial, sans-serif; min-height: max(52px, 3.75rem); padding: .875rem 2.25rem .875rem 1rem; width: 100%; }
+.quote-select:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; }
+.quote-option { align-items: center; background: #fff; border: 1px solid #c9c6c0; cursor: pointer; display: flex; gap: .75rem; min-height: 4.5rem; min-width: 0; padding: 1rem; transition: background-color .15s, border-color .15s; }
+.quote-option:hover { border-color: var(--brand-red); }
+.quote-option:has(input:checked) { background: #fff2f2; border-color: var(--brand-red); box-shadow: inset 0 0 0 1px var(--brand-red); }
+.quote-option:has(input:focus-visible) { outline: 2px solid var(--brand-red); outline-offset: 3px; }
+.quote-option input { accent-color: var(--brand-red); cursor: pointer; flex: 0 0 auto; height: max(16px, 1.125rem); margin: 0; width: max(16px, 1.125rem); }
+.quote-option input:focus-visible { outline: none; }
+.quote-option span { min-width: 0; }
+.quote-option strong { color: #202124; display: block; font-size: max(13px, 1rem); line-height: 1.3; overflow-wrap: anywhere; }
+.quote-option small { color: #575a5d; display: block; font-size: max(12px, .75rem); line-height: 1.5; margin-top: .3rem; }
+.suggested-sizes { background: #f5f4f0; border-left: .1875rem solid var(--brand-red); margin-bottom: 1rem; padding: 1.25rem; }
+.size-suggestions-title { color: #9f1016; font-size: max(12px, .75rem); font-weight: 800; letter-spacing: .08em; line-height: 1.5; margin: 0 0 1rem; }
+.suggested-option strong { font: 800 max(24px, 2rem)/1 "Barlow Condensed", Impact, sans-serif; }
+.manual-size { background: #f5f4f0; margin-top: 1rem; padding: 1.25rem; }
+.manual-size-fields { align-items: end; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); max-width: 38rem; }
+.manual-size-fields label { font-size: max(12px, .875rem); font-weight: 700; min-width: 0; }
+.manual-size-fields select { background: #fff; border: 1px solid #a6a4a0; border-radius: 0; color: #202124; cursor: pointer; display: block; font: 700 max(16px, 1.25rem) "DM Sans", Arial, sans-serif; margin-top: .5rem; min-height: 3.25rem; padding: .625rem .25rem; width: 100%; }
+.manual-size-fields select:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 2px; }
+.manual-size-fields > span { font-size: 1.25rem; line-height: 3.25rem; }
+.quote-review { background: #f5f4f0; border-top: .1875rem solid var(--brand-red); margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.quote-review h4 { font: 800 1.75rem/1 "Barlow Condensed", Impact, sans-serif; margin: 0 0 1.5rem; }
+.quote-summary { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 1.75rem; }
+.quote-summary div { min-width: 0; }
+.quote-summary dt { color: #575a5d; font-size: max(12px, .8125rem); margin-bottom: .375rem; }
+.quote-summary dd { font-size: max(14px, 1rem); font-weight: 700; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.quote-review .quote-submit { border: 0; cursor: pointer; font-family: inherit; font-size: max(16px, 1.125rem); min-height: max(64px, 5rem); min-width: 0; width: 100%; }
+.quote-submit:focus-visible { outline-color: var(--brand-red); }
+.quote-submit + .quote-help { margin: 1rem 0; }
+.finder-call { color: #333538; font-size: max(12px, .875rem); text-decoration: underline; text-underline-offset: .2em; }
+.reg-submit:disabled { cursor: wait; opacity: .65; }
+@media (max-width: 760px) {
+  .quote-option { gap: .625rem; padding: .875rem; }
+  .quote-summary { grid-template-columns: 1fr; }
+  .manual-size-fields { gap: .5rem; }
+  .suggested-sizes, .manual-size { padding: 1rem; }
+}
 [hidden] { display: none !important; }
 
 .services { background: #000; color: #f4f2ee; padding: clamp(5rem, 9vw, 9.0625rem) 1.5rem; }
@@ -349,6 +377,7 @@ html.reveal-ready .scroll-reveal.is-visible > .reveal-content { opacity: 1; tran
 .footer-column a { color: #d4d4d3; font-size: 0.9375rem; line-height: 1.55; }
 .footer-column a:hover, .footer-column a:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: var(--brand-red); text-underline-offset: 0.3125rem; }
 .footer-contact > a { color: #fff; font: 800 clamp(1.75rem, 2.4vw, 2.375rem)/1 "Barlow Condensed", Impact, sans-serif; white-space: nowrap; }
+.footer-contact > .footer-whatsapp { font: 700 max(12px, .875rem)/1.5 "DM Sans", Arial, sans-serif; white-space: normal; }
 .footer-contact p { color: #919395; font-size: 0.875rem; line-height: 1.7; margin: 1px 0 0; max-width: 13.75rem; }
 .footer-bottom { align-items: center; border-top: 1px solid #303134; color: #8d8f91; display: flex; font-size: 0.625rem; font-weight: 700; gap: 1.25rem; justify-content: space-between; letter-spacing: .14em; padding-top: 1.6875rem; }
 .footer-bottom a { color: #f4f2ee; }

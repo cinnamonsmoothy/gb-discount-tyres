@@ -92,8 +92,8 @@
           <div class="reg-inner">
             <div class="reg-top">
               <div class="reg-intro">
-                <h2 id="reg-title">CHECK YOUR<br /><em>TYRE SIZES.</em></h2>
-                <p class="reg-intro-copy">Enter your registration to find your car's manufacturer tyre sizes.</p>
+                <h2 id="reg-title">FIND YOUR<br /><em>NEXT TYRES.</em></h2>
+                <p class="reg-intro-copy">Find your car, choose your tyres and ask us for a price on WhatsApp.</p>
               </div>
               <div class="reg-panel">
                 <form id="plate-form">
@@ -110,29 +110,92 @@
 
             <div class="finder-results" id="tyre-results" hidden>
               <div class="results-head">
-                <div><p class="results-kicker"><span id="result-mode">LOOKUP FOR</span> <span id="result-vehicle"></span></p><h3 id="results-title">YOUR CAR</h3></div>
-                <span class="results-demo" id="results-badge">MANUFACTURER FITMENT</span>
+                <div><p class="results-kicker">LOOKUP FOR <span id="result-vehicle"></span></p><h3 id="results-title" tabindex="-1">WE FOUND YOUR CAR</h3></div>
+                <button class="finder-change" id="change-registration" type="button">Change registration</button>
               </div>
               <div class="vehicle-summary">
                 <div class="vehicle-main">
                   <span class="vehicle-label">SELECTED VEHICLE</span>
                   <strong id="vehicle-name"></strong>
-                  <span class="vehicle-caveat" id="vehicle-caveat">Factory fitment can vary. Confirm the size on your tyre sidewall before buying.</span>
+                  <span class="vehicle-caveat">Check these details, then choose the tyres you would like a quote for.</span>
                 </div>
                 <dl class="vehicle-specs">
                   <div><dt>YEAR</dt><dd id="vehicle-year"></dd></div>
                   <div><dt>MAKE</dt><dd id="vehicle-make"></dd></div>
-                  <div><dt id="vehicle-third-label">TRIM</dt><dd id="vehicle-trim"></dd></div>
+                  <div><dt>VERSION</dt><dd id="vehicle-trim"></dd></div>
                 </dl>
               </div>
-              <div class="trim-choice" id="trim-choice" hidden>
-                <label for="trim-select">CHOOSE YOUR VERSION</label>
-                <select id="trim-select"><option value="">Select your vehicle version</option></select>
-                <button class="button button-primary" id="trim-submit" type="button">SHOW TYRE SIZES</button>
-              </div>
-              <div class="fitment-list" id="fitment-list"></div>
-              <p class="results-note" id="results-note">These are manufacturer fitment sizes, not a check of the tyres currently fitted. Call us for current prices and availability.</p>
-              <a class="button button-primary results-call" href="tel:02088442156">CALL 020 8844 2156</a>
+              <form id="quote-form">
+                <fieldset class="quote-step" aria-describedby="brand-help">
+                  <legend><span class="quote-step-number">1</span> CHOOSE YOUR TYRES</legend>
+                  <p class="quote-help" id="brand-help">Choose budget tyres or a brand you prefer.</p>
+                  <label class="quote-field-label" for="tyre-brand">Tyre preference</label>
+                  <select class="quote-select" id="tyre-brand" name="brand" required>
+                    <option value="">Choose budget tyres or a brand</option>
+                    <option value="Budget">Budget tyres (no specific brand)</option>
+                    <option>Bridgestone</option>
+                    <option>Continental</option>
+                    <option>Michelin</option>
+                    <option>Pirelli</option>
+                    <option>Dunlop</option>
+                    <option>Goodyear</option>
+                    <option>Kumho</option>
+                  </select>
+                </fieldset>
+                <div id="quote-details" hidden>
+                  <fieldset class="quote-step" aria-describedby="size-help">
+                    <legend><span class="quote-step-number">2</span> CHOOSE YOUR SIZE</legend>
+                    <p class="quote-help" id="size-help">Sizes can vary. Check the size printed on your current tyres, or ask us to help confirm.</p>
+                    <div class="suggested-sizes" id="suggested-sizes" hidden>
+                      <p class="size-suggestions-title">SUGGESTED SIZE FOR YOUR MODEL</p>
+                      <label class="quote-option suggested-option">
+                        <input id="suggested-size-choice" type="radio" name="suggested" disabled />
+                        <span><strong id="suggested-size-value"></strong><small>Check this matches your tyre sidewall</small></span>
+                      </label>
+                    </div>
+                    <p class="quote-help" id="no-sizes" hidden>We found your car but could not check suggested sizes. Choose the size on your tyres or ask us for help below.</p>
+                    <label class="quote-field-label" id="size-select-label" for="tyre-size">Or choose another size</label>
+                    <select class="quote-select" id="tyre-size" name="size" required disabled>
+                      <option value="">Choose a size</option>
+                      <option value="manual">Choose the size on my tyres</option>
+                      <option value="unsure">I'm not sure, help me choose</option>
+                    </select>
+                    <div class="manual-size" id="manual-size" hidden>
+                      <p class="quote-help" id="manual-size-help">For a tyre marked 205/55 R16, choose 205, 55 and 16.</p>
+                      <div class="manual-size-fields">
+                        <label for="tyre-width">Width<select id="tyre-width" name="width" aria-describedby="manual-size-help" disabled><option value="">Width</option></select></label>
+                        <span aria-hidden="true">/</span>
+                        <label for="tyre-profile">Profile<select id="tyre-profile" name="profile" disabled><option value="">Profile</option></select></label>
+                        <span aria-hidden="true">R</span>
+                        <label for="tyre-rim">Wheel size<select id="tyre-rim" name="rim" disabled><option value="">Size</option></select></label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="quote-step">
+                    <legend><span class="quote-step-number">3</span> HOW MANY TYRES?</legend>
+                    <label class="quote-field-label" for="tyre-quantity">Number of tyres</label>
+                    <select class="quote-select" id="tyre-quantity" name="quantity" required disabled>
+                      <option value="">Choose how many tyres</option>
+                      <option value="1">1 tyre</option>
+                      <option value="2">2 tyres</option>
+                      <option value="3">3 tyres</option>
+                      <option value="4">4 tyres</option>
+                    </select>
+                  </fieldset>
+                  <div class="quote-review">
+                    <h4>YOUR QUOTE REQUEST</h4>
+                    <dl class="quote-summary">
+                      <div><dt>Car</dt><dd id="quote-car"></dd></div>
+                      <div><dt>Tyres</dt><dd id="quote-brand">Choose your tyres</dd></div>
+                      <div><dt>Size</dt><dd id="quote-size">Choose a size above</dd></div>
+                      <div><dt>Quantity</dt><dd id="quote-quantity">Choose how many</dd></div>
+                    </dl>
+                    <button class="button button-primary quote-submit" type="submit" aria-describedby="quote-submit-help">FIND PRICES</button>
+                    <p class="quote-help" id="quote-submit-help">Request prices and availability on WhatsApp. Review the message and tap send.</p>
+                    <a class="finder-call" href="tel:02088442156">Prefer to call? 020 8844 2156</a>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
         </section>
@@ -319,7 +382,7 @@
               </details>
               <details class="faq-item">
                 <summary>Are the tyre prices and stock shown live?<span aria-hidden="true">+</span></summary>
-                <p>No. The tyre options and prices on this site are examples. Call us for current stock, an exact fit and a quote.</p>
+                <p>Choose your tyres in our finder, then tap Find prices to request a quote on WhatsApp. We'll confirm current availability, suitability and the price including fitting.</p>
               </details>
               <details class="faq-item">
                 <summary>Where is the shop?<span aria-hidden="true">+</span></summary>
@@ -353,7 +416,7 @@
             </div>
             <div class="footer-column">
               <h2>EXPLORE</h2>
-              <a href="#tyre-finder">Find tyre sizes</a>
+              <a href="#tyre-finder">Find tyres</a>
               <a href="#services">Services</a>
               <a href="#local-story">Our story</a>
               <a href="#faq">FAQs</a>
@@ -366,6 +429,7 @@
             <div class="footer-column footer-contact">
               <h2>GET IN TOUCH</h2>
               <a href="tel:02088442156">020 8844 2156</a>
+              <a class="footer-whatsapp" href="https://wa.me/447946015664" target="_blank" rel="noopener noreferrer">WhatsApp 07946 015664</a>
               <p>Questions about tyres, stock or a repair? Give us a call.</p>
             </div>
           </div>
@@ -373,12 +437,11 @@
         </div>
       </footer>
     </div>
-    <a class="whatsapp-button" href="https://wa.me/442088442156" target="_blank" rel="noopener noreferrer" aria-label="Chat with GB Discount Tyres on WhatsApp">
+    <a class="whatsapp-button" href="https://wa.me/447946015664" target="_blank" rel="noopener noreferrer" aria-label="Chat with GB Discount Tyres on WhatsApp at 07946 015664">
       <!-- Bootstrap Icons, MIT: assets/brand/bootstrap-icons-LICENSE.txt -->
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
     </a>
     <script>
-const lookupApi = 'https://gb-discount-tyres-quxl24etta-nw.a.run.app';
 const reviewsTrack = document.querySelector('.reviews-track');
 const reviewsGroup = reviewsTrack.firstElementChild;
 const reviewsDuplicate = reviewsGroup.cloneNode(true);
@@ -613,93 +676,7 @@ if (churchScene && matchMedia('(min-width: 761px) and (hover: hover) and (pointe
   });
 }
 
-const lookupError = document.querySelector('#lookup-error');
-const results = document.querySelector('#tyre-results');
-const plateForm = document.querySelector('#plate-form');
-function showError(error) {
-  lookupError.textContent = error.message || 'Tyre lookup is unavailable.';
-  lookupError.hidden = false;
-}
-
-const trimChoice = document.querySelector('#trim-choice');
-const trimSelect = document.querySelector('#trim-select');
-const fitmentList = document.querySelector('#fitment-list');
-let currentVehicle = null;
-
-function renderSizes(sizes, message) {
-  fitmentList.replaceChildren(...sizes.map(size => {
-    const card = document.createElement('article');
-    card.className = 'fitment-card';
-    const label = document.createElement('span');
-    label.className = 'fitment-label';
-    label.textContent = 'POSSIBLE TYRE SIZE';
-    const heading = document.createElement('h4');
-    heading.textContent = size;
-    card.append(label, heading);
-    return card;
-  }));
-  document.querySelector('#results-note').textContent = message || (sizes.length ? 'These are possible manufacturer tyre sizes. Check the size printed on your tyre sidewall before ordering. Call us for prices and stock.' : 'We could not confirm a tyre size for this vehicle. Please call us for help.');
-}
-
-function showVehicle(vehicle) {
-  currentVehicle = vehicle;
-  document.querySelector('#result-vehicle').textContent = vehicle.registration;
-  document.querySelector('#vehicle-name').textContent = [vehicle.make, vehicle.model].filter(Boolean).join(' ') || vehicle.registration;
-  document.querySelector('#vehicle-year').textContent = vehicle.year || 'NOT AVAILABLE';
-  document.querySelector('#vehicle-make').textContent = vehicle.make || 'NOT AVAILABLE';
-  document.querySelector('#vehicle-third-label').textContent = 'VERSION';
-  document.querySelector('#vehicle-trim').textContent = vehicle.selectedTrim || vehicle.version || 'CHOOSE BELOW';
-  const hasSizes = Boolean(vehicle.fitments?.length);
-  document.querySelector('#result-mode').textContent = hasSizes ? 'POSSIBLE SIZES FOR' : 'LOOKUP FOR';
-  document.querySelector('#results-title').textContent = hasSizes ? 'POSSIBLE TYRE SIZES' : 'WE FOUND YOUR CAR';
-  document.querySelector('#results-badge').textContent = vehicle.fitmentSource || (hasSizes ? 'MANUFACTURER FITMENT' : 'SIZE NOT CONFIRMED');
-  trimSelect.replaceChildren(new Option('Select your vehicle version', ''), ...(vehicle.trims || []).map(trim => new Option(trim, trim)));
-  trimChoice.hidden = Boolean(vehicle.selectedTrim) || !(vehicle.trims || []).length;
-  renderSizes(vehicle.fitments || [], vehicle.fitmentMessage);
-  results.hidden = false;
-  results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-}
-
-plateForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  lookupError.hidden = true;
-  results.hidden = true;
-  const registration = plateForm.elements.registration.value.replace(/\s/g, '').toUpperCase();
-  if (!/^[A-Z0-9]{2,8}$/.test(registration)) return showError(new Error('Enter a valid UK registration.'));
-  const button = plateForm.querySelector('[type=submit]');
-  button.disabled = true;
-  button.textContent = 'LOOKING UP?';
-  try {
-    if (location.protocol === 'file:') throw new Error('Registration lookup needs the local server. Open start-site.cmd, then use the browser tab it launches.');
-    const response = await fetch(`${lookupApi}/api/vehicle`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ registration }) });
-    const vehicle = await response.json().catch(() => { throw new Error('Registration lookup is temporarily unavailable. Please call the shop.'); });
-    if (!response.ok) throw new Error(vehicle.error || vehicle.detail || 'Registration lookup is unavailable.');
-    showVehicle(vehicle);
-  } catch (error) {
-    showError(error instanceof TypeError ? new Error('Could not reach the registration lookup service. Please try again or call the shop.') : error);
-  } finally { button.disabled = false; button.textContent = 'FIND MY CAR'; }
-});
-
-trimSelect.addEventListener('change', () => { document.querySelector('#trim-submit').disabled = !trimSelect.value; });
-document.querySelector('#trim-submit').addEventListener('click', async () => {
-  if (!currentVehicle || !trimSelect.value) return;
-  const button = document.querySelector('#trim-submit');
-  button.disabled = true;
-  button.textContent = 'CHECKING?';
-  try {
-    const { year, make, model } = currentVehicle;
-    const response = await fetch('/api/fitment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ year, make, model, trim: trimSelect.value }) });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Tyre sizes are unavailable.');
-    currentVehicle.selectedTrim = data.selectedTrim;
-    document.querySelector('#vehicle-trim').textContent = data.selectedTrim;
-    document.querySelector('#results-title').textContent = data.fitments?.length ? 'YOUR TYRE SIZES' : 'WE FOUND YOUR CAR';
-    document.querySelector('#results-badge').textContent = data.fitments?.length ? 'MANUFACTURER FITMENT' : 'SIZE NOT CONFIRMED';
-    renderSizes(data.fitments || []);
-  } catch (error) { renderSizes([], error.message); }
-  finally { button.disabled = false; button.textContent = 'SHOW TYRE SIZES'; }
-});
-
 </script>
+    <script type="module" src="./src/tyre-finder.js"></script>
   </body>
 </html>

@@ -6,6 +6,8 @@ The website is a Vite static build intended for GitHub Pages. Cloud Run hosts on
 
 On Windows, double-click `start-site.cmd`, or run `npm install` and `npm run dev`. Build the static site with `npm run build`; publish the **contents of `dist/`** to GitHub Pages. Vite uses relative asset paths so project Pages URLs work. The hero video and other site media are part of the GitHub Pages build, not the Cloud Run container.
 
+The tyre finder shows the car before asking for a budget or brand preference, size and quantity. Dropdowns keep the choices compact. The first model-year size suggestion is selected in a separate box by default; it is a possibility, not an exact-car fitment ranking. Other suggestions, sidewall size dropdowns and sizing help are available from the alternative size dropdown, including when the size lookup fails. Find prices opens a formatted WhatsApp quote request to 07946 015664; the customer reviews and sends it. Prices and stock are confirmed by the shop. The frontend flow is in `src/tyre-finder.js`.
+
 ## API
 
 `backend/cloud_run_app.py` accepts POST `/api/vehicle` with JSON such as `{"registration":"VE15WCU"}`. It identifies the car through MyCarPlate, then fetches possible model-year OE tyre sizes from FitmentX through the Bright Data proxy. These sizes may span trims and markets and do not confirm the tyres fitted to an individual car; customers should check the tyre sidewall.
